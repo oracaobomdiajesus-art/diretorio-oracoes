@@ -19,6 +19,9 @@ a.card:hover, a.card:focus-visible { border-color:var(--accent); background:var(
 .ic { font-size:28px; width:40px; text-align:center; flex:none; }
 .t { font-weight:bold; font-size:17px; }
 .d { color:var(--muted); font-family:system-ui, sans-serif; font-size:13.5px; }
+h2 { font-size:19px; margin:30px 0 4px; }
+.passos { color:var(--muted); font-family:system-ui, sans-serif; font-size:13.5px; margin:0 0 14px; padding-left:20px; }
+button.copiar { width:100%; padding:14px; margin-bottom:12px; border:0; border-radius:12px; background:var(--accent); color:#fff; font:bold 16px system-ui, sans-serif; cursor:pointer; }
 footer { margin-top:28px; color:var(--muted); font-family:system-ui, sans-serif; font-size:12px; text-align:center; }
 </style>
 </head>
@@ -37,7 +40,103 @@ footer { margin-top:28px; color:var(--muted); font-family:system-ui, sans-serif;
     <span class="ic">🗒️</span><span><span class="t">Notion</span><br><span class="d">Anotações, pedidos e organização</span></span>
   </a>
 
+  <h2>✍️ Notas de oração → Pré-roteiro</h2>
+  <ol class="passos">
+    <li>Copiar o prompt e colar no Gemini com o link do vídeo</li>
+    <li>Colar a resposta no Keep: Edição Resumos Orações Diárias</li>
+    <li>Editar no Keep e mandar para o Pré-roteiro</li>
+  </ol>
+  <button class="copiar" id="copiar" type="button">📋 Copiar prompt</button>
+  <textarea id="prompt" hidden>PROMPT PARA ORGANIZAÇÃO DE NOTAS ESPIRITUAIS
+
+Tarefa: Assista ao vídeo [COLE O LINK] e organize o conteúdo seguindo estritamente as regras e tags abaixo. Responda sempre em português.
+
+REGRAS OBRIGATÓRIAS
+1. Fidelidade textual: citações entre aspas devem ser copiadas exatamente como foram faladas. Proibido resumir ou parafrasear essas partes.
+2. Minutagem: coloque o tempo em todas as tags, (mm:ss) ou (mm:ss - mm:ss).
+3. Use só as tags da lista. Não use markdown (sem negrito, asteriscos ou tabelas).
+4. Se uma referência bíblica não foi dita ou você não tem certeza, escreva #ref #? e dê o seu palpite.
+5. Se a Bíblia foi citada de memória pelo pregador, comece a passagem com +/-
+6. Um trecho pode ter duas tags juntas quando servir para as duas (ex.: #declaracoes #profecia).
+7. Cada #ref vem seguida da sua #passagem. Quando ajudar, coloque #chave, #alerta ou #interpretacao logo depois, na mesma sequência.
+8. Se algum trecho importante não couber em nenhuma tag, use #semtag.
+
+CABEÇALHO
+[data do vídeo dd/mm/aa]
+[nome do pregador]
+(se houver mais de um pregador, repita o nome antes das tags de cada um)
+
+TAGS
+#tema: assunto central
+#titulo: episódio bíblico em uma frase (quem fez o quê)
+#contexto: o que acontecia na história bíblica ou na época
+#resenha: resumo de uma história bíblica contada pelo pregador
+#ref: livro capítulo:versículo, ou personagem
+#passagem: citação bíblica (literal entre aspas, ou +/-)
+#palavra / #definicao literal / #definicao simbolica: palavra explicada pelo pregador
+#interpretacao: leitura do pregador sobre a passagem ou o personagem
+#chave: princípio prático, frase de impacto
+#alerta: aviso de perigo ou cuidado
+#revelacao: algo que o pregador diz que Deus revelou
+#principio: regra de como Deus ou o mundo espiritual age
+#direcao: orientação prática
+#testemunho / #testemunho pastoral: história de membro / do próprio pregador
+#profecia: promessa revelada
+#declaracoes: afirmações de fé para repetir
+#profecia escrita: frase curta para escrever e declarar
+#ato profetico: gesto pedido (erguer as mãos, suspirar, declarar…)
+#clamor: pedido de oração, com subtag #cura / #libertacao / #protecao + o motivo
+#oracao pastoral (inicio / meio / final): a oração do pastor; na linha de baixo, #tema
+#uncao pastoral: quando o pastor pede para escolher uma área para ele orar
+#campanha: nome da campanha (Efatá, Derramar do azeite…)
+#lista: quando o pregador numera itens (1), 2), 3)…)
+#semtag: trecho importante que não coube em nenhuma tag
+
+EXEMPLO DE SAÍDA
+01/11/26
+Vinicius Iracet
+
+#tema: Frutificação e consistência na fé (10:33)
+
+#ref: 1 Coríntios 15:58 #passagem: &quot;Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor.&quot; (12:53 - 12:58)
+
+#chave: &quot;Estabilidade libera habilidade.&quot; (17:03 - 17:07)
+
+#direcao: &quot;Você vai ter que parar de ser instável, de ser inconstante.&quot; (11:06 - 11:12)
+
+#profecia: &quot;Esse mês de novembro será marcado por uma frutificação sobrenatural.&quot; (1:39 - 1:44)
+
+#clamor #cura: burnout, cansaço crônico (20:10)
+
+#oracao pastoral final
+#tema: Quebra de jugo (25:40)
+
+Aplique esta estrutura a todo o conteúdo do vídeo.</textarea>
+  <a class="card" href="https://gemini.google.com/app" target="_blank" rel="noopener">
+    <span class="ic">✨</span><span><span class="t">Gemini</span><br><span class="d">Colar o prompt + link do vídeo</span></span>
+  </a>
+  <a class="card" href="https://keep.google.com/#search/text=Edi%C3%A7%C3%A3o%20Resumos%20Ora%C3%A7%C3%B5es%20Di%C3%A1rias" target="_blank" rel="noopener">
+    <span class="ic">📝</span><span><span class="t">Keep: Edição Resumos Orações Diárias</span><br><span class="d">Nota de construção atual</span></span>
+  </a>
+  <a class="card" href="https://keep.google.com/#search/text=Prompt%20Resumos%20Ora%C3%A7%C3%B5es%20Di%C3%A1rias" target="_blank" rel="noopener">
+    <span class="ic">📌</span><span><span class="t">Keep: Prompt Resumos Orações Diárias</span><br><span class="d">Cópia do prompt no Keep</span></span>
+  </a>
+  <a class="card" href="https://app.notion.com/p/432c3f94085f816da880cde64f06964c" target="_blank" rel="noopener">
+    <span class="ic">🗂️</span><span><span class="t">Pré-roteiro</span><br><span class="d">Histórico das notas editadas (Notion)</span></span>
+  </a>
+  <a class="card" href="https://app.notion.com/p/432c3f94085f81cf8e85f56a7d5fb481" target="_blank" rel="noopener">
+    <span class="ic">🏷️</span><span><span class="t">Biblioteca de Legendas</span><br><span class="d">Tags e versão oficial do prompt</span></span>
+  </a>
+
   <footer>diretorio-oracoes</footer>
 </main>
+<script>
+document.getElementById('copiar').addEventListener('click', async function () {
+  var b = this, t = document.getElementById('prompt').value;
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  b.textContent = '✅ Prompt copiado'; setTimeout(function () { b.textContent = '📋 Copiar prompt'; }, 2000);
+});
+</script>
 </body>
 </html>
