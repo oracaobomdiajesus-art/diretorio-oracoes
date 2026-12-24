@@ -23,6 +23,9 @@ h2 { font-size:19px; margin:30px 0 4px; }
 .passos { color:var(--muted); font-family:system-ui, sans-serif; font-size:13.5px; margin:0 0 14px; padding-left:20px; }
 button.copiar { width:100%; padding:14px; margin-bottom:12px; border:0; border-radius:12px; background:var(--accent); color:#fff; font:bold 16px system-ui, sans-serif; cursor:pointer; }
 footer { margin-top:28px; color:var(--muted); font-family:system-ui, sans-serif; font-size:12px; text-align:center; }
+  .ver { margin: 8px 0 16px; }
+  .ver summary { cursor: pointer; padding: 6px 0; }
+  .ver textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 10px; border-radius: 10px; }
 </style>
 </head>
 <body>
@@ -33,6 +36,9 @@ footer { margin-top:28px; color:var(--muted); font-family:system-ui, sans-serif;
   <a class="card" href="https://leitor-multilingue.oracaobomdiajesus.workers.dev/" target="_blank" rel="noopener">
     <span class="ic">📖</span><span><span class="t">Leitor Multilíngue</span><br><span class="d">Ler, ouvir e gravar as orações</span></span>
   </a>
+  <a class="card" href="#prompt-gemini">
+    <span class="ic">📋</span><span><span class="t">Prompt do Gemini</span><br><span class="d">Ver e copiar o prompt das notas de oração</span></span>
+  </a>
   <a class="card" href="https://drive.google.com/drive/folders/1X3wbpslqSjFXBtrebWMzLDcI1Ksxw3SC" target="_blank" rel="noopener">
     <span class="ic">📁</span><span><span class="t">Google Drive</span><br><span class="d">Arquivos: áudios, PDFs, imagens</span></span>
   </a>
@@ -40,14 +46,15 @@ footer { margin-top:28px; color:var(--muted); font-family:system-ui, sans-serif;
     <span class="ic">🗒️</span><span><span class="t">Notion</span><br><span class="d">Anotações, pedidos e organização</span></span>
   </a>
 
-  <h2>✍️ Notas de oração → Pré-roteiro</h2>
+  <h2 id="prompt-gemini">✍️ Notas de oração → Pré-roteiro</h2>
   <ol class="passos">
     <li>Copiar o prompt e colar no Gemini com o link do vídeo</li>
     <li>Colar a resposta no Keep: Edição Resumos Orações Diárias</li>
     <li>Editar no Keep e mandar para o Pré-roteiro</li>
   </ol>
   <button class="copiar" id="copiar" type="button">📋 Copiar prompt</button>
-  <textarea id="prompt" hidden>PROMPT PARA ORGANIZAÇÃO DE NOTAS ESPIRITUAIS
+  <details class="ver"><summary>Ver o prompt</summary>
+  <textarea id="prompt" readonly rows="14" aria-label="Prompt do Gemini">PROMPT PARA ORGANIZAÇÃO DE NOTAS ESPIRITUAIS
 
 Tarefa: Assista ao vídeo [COLE O LINK] e organize o conteúdo seguindo estritamente as regras e tags abaixo. Responda sempre em português.
 
@@ -112,6 +119,7 @@ Vinicius Iracet
 #tema: Quebra de jugo (25:40)
 
 Aplique esta estrutura a todo o conteúdo do vídeo.</textarea>
+  </details>
   <a class="card" href="https://gemini.google.com/app" target="_blank" rel="noopener">
     <span class="ic">✨</span><span><span class="t">Gemini</span><br><span class="d">Colar o prompt + link do vídeo</span></span>
   </a>
